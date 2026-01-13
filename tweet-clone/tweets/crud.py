@@ -3,6 +3,7 @@ from core.db_settings import execute_query
 from psycopg2.extras import DictRow
 
 
+
 def get_all_tweets(offset: int = 0, sort_by_likes: bool = False) -> List[DictRow]:
     """
     Fetches 5 tweets at a time with optional sorting by popularity (likes).
@@ -32,14 +33,14 @@ def add_new_tweet_ui(user_id: int) -> None:
     content: str = input("\nWhat's on your mind?: ").strip()
 
     if not content:
-        print("❌ Tweet content cannot be empty.")
+        print(" Tweet content cannot be empty.")
         return
 
     query: str = "INSERT INTO tweets (user_id, tweet) VALUES (%s, %s)"
     if execute_query(query=query, params=(user_id, content)):
-        print("✅ Tweet posted successfully!")
+        print(" Tweet posted successfully!")
     else:
-        print("❌ Error: Could not save your tweet.")
+        print(" Error: Could not save your tweet.")
 
 
 def show_my_tweets_ui(user_id: int) -> None:
@@ -63,7 +64,7 @@ def show_my_tweets_ui(user_id: int) -> None:
     for tweet in my_tweets:
         date_str: str = tweet['created_at'].strftime('%Y-%m-%d %H:%M') if tweet['created_at'] else "N/A"
 
-        print(f"ID: {tweet['id']} | ❤️ Likes: {tweet['like_count']}")
+        print(f"ID: {tweet['id']} |  Likes: {tweet['like_count']}")
         print(f"Content: {tweet['tweet']}")
         print(f"Date: {date_str}")
         print("-" * 45)
@@ -81,8 +82,8 @@ def delete_tweet_ui(user_id: int) -> None:
         result: Any = execute_query(query=query, params=(tweet_id, user_id))
 
         if result:
-            print(f"✅ Tweet #{tweet_id} has been deleted.")
+            print(f" Tweet #{tweet_id} has been deleted.")
         else:
-            print("❌ Access denied or Tweet not found.")
+            print(" Access denied or Tweet not found.")
     except ValueError:
-        print("❌ Invalid ID. Please enter a number.")
+        print(" Invalid ID. Please enter a number.")

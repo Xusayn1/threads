@@ -3,73 +3,28 @@ import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
+from core.config import EMAIL_USER, EMAIL_PASS
 from core.db_settings import execute_query
 
 
-
-def send_email(recipient_email, subject, body):
-    """
-    Send a text email using Gmail SMTP server
-
-    Args:
-        recipient_email: Recipient's email address
-        subject: Email subject
-        body: Email body text
-    """
-
-    # 🔐 Sender email credentials
-    sender_email = "sanjarbekwork@gmail.com"
-    sender_password = "ukjc bzah lgvv qvxh"
-
+def send_email(recipient_email: str, subject: str, body: str) -> bool:
     try:
-
-        message = MIMEMultipart()
-        message["From"] = sender_email
-        message["To"] = recipient_email
-        message["Subject"] = subject
-
-        message.attach(MIMEText(body, "plain"))
+        msg = MIMEMultipart()
+        msg["From"] = EMAIL_USER
+        msg["To"] = recipient_email
+        msg["Subject"] = subject
+        msg.attach(MIMEText(body, "plain"))
 
         with smtplib.SMTP("smtp.gmail.com", 587) as server:
             server.starttls()
-            server.login(sender_email, sender_password)
-            server.send_message(message)
+            server.login(EMAIL_USER, EMAIL_PASS)
+            server.send_message(msg)
 
-        print("✅ Email muvaffaqiyatli yuborildi")
-
-    except Exception as e:
-        print("❌ Email yuborishda xatolik:", e)
-    # Validate credentials
-
-
-    EMAIL_USER = "sanjarbekwork@gmail.com"
-    EMAIL_PASS = "ukjc bzah lgvv qvxh"
-
-    # Create message
-    msg = MIMEMultipart()
-    msg['From'] = EMAIL_USER
-    msg['To'] = recipient_email
-    msg['Subject'] = subject
-
-    msg.attach(MIMEText(body, 'plain'))
-
-    # Connect to Gmail SMTP server
-    server = None
-    try:
-        server = smtplib.SMTP('smtp.gmail.com', 587)
-        server.starttls()
-        server.login(EMAIL_USER, EMAIL_PASS)
-
-        # Send email
-        server.send_message(msg)
         return True
-
     except Exception as e:
-        print(f"Error sending email: {e}")
+        print("Email error:", e)
         return False
-    finally:
-        if server:
-            server.quit()
+
 
 
 def generate_code(user_email):

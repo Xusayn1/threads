@@ -16,11 +16,11 @@ def add_like_ui(user_id: int) -> None:
 
         query: str = "INSERT INTO likes (user_id, tweet_id) VALUES (%s, %s)"
         if execute_query(query=query, params=(user_id, tweet_id)):
-            print("❤️ Successfully liked!")
+            print(" Successfully liked!")
     except ValueError:
-        print("❌ Invalid ID format. Please enter a number.")
+        print(" Invalid ID format. Please enter a number.")
     except Exception as e:
-        print(f"❌ Error adding like: {e}")
+        print(f" Error adding like: {e}")
 
 
 def remove_like_ui(user_id: int) -> None:
@@ -39,7 +39,7 @@ def remove_like_ui(user_id: int) -> None:
         if execute_query(query=query, params=(user_id, tweet_id)):
             print("Like removed.")
     except ValueError:
-        print("❌ Invalid ID format.")
+        print(" Invalid ID format.")
 
 
 def show_liked_tweets_ui(user_id: int) -> None:
@@ -61,7 +61,7 @@ def show_liked_tweets_ui(user_id: int) -> None:
         print("\n--- You haven't liked any tweets yet ---")
         return
 
-    print("\n" + "❤️  YOUR LIKED TWEETS " + "=" * 30)
+    print("\n" + "  YOUR LIKED TWEETS " + "=" * 30)
     for tweet in liked_tweets:
         date_str: str = tweet['created_at'].strftime('%Y-%m-%d %H:%M') if tweet['created_at'] else "N/A"
 
